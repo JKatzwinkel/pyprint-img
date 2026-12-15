@@ -65,13 +65,15 @@ jobs:
           sudo apt-get install -y --no-install-recommends imagemagick
 
       - name: print imagemagick policy config
-        run: cat /etc/ImageMagick-7/policy.xml
+        run: |-
+          cat /etc/ImageMagick-7/policy.xml
+          convert -list resource
 
       - name: update imagemagick policy config
         run: |-
           sudo sed -i 's/\(.* domain=.path. \)rights=.none.\( pattern=.@..*\)/\
           \1rights="read"\2/' /etc/ImageMagick-7/policy.xml
-          cat /etc/ImageMagick-7/policy.xml
+          convert -list resource
 
       - name: ':memo: update screenshot'
         run: just take-screenshot
