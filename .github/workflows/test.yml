@@ -64,15 +64,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends imagemagick
 
-      - name: print imagemagick policy config
-        run: |-
-          cat /etc/ImageMagick-7/policy.xml
-          convert -list resource
-
       - name: update imagemagick policy config
         run: |-
           sudo sed -i 's/\(.* domain=.path. \)rights=.none.\( pattern=.@..*\)/\
           \1rights="read"\2/' /etc/ImageMagick-7/policy.xml
+          sudo sed -i 's/\(.* domain=.resource. name=.area. \)value=.[^"]*"\(.*\)/\
+          \1value="32.1251GP"\2/' /etc/ImageMagick-7/policy.xml
+          sudo sed -i 's/\(.* domain=.resource. name=.\)\(width\|height\)" value=.[^"]*"\(.*\)/\
+          \1\2" value="36.0288PP"\3/' /etc/ImageMagick-7/policy.xml
           convert -list resource
 
       - name: ':memo: update screenshot'
